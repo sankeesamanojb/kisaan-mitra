@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kisaan Mitra | किसान मित्र</title>
+  <meta name="description" content="Your complete farming companion. Crop advice, market prices, pest detection & government schemes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* ── CSS Variables ─────────────────────────────────────────── */
+    :root {
+      --soil: #3d2b1f;
+      --forest: #1a4731;
+      --leaf: #2d6a4f;
+      --sprout: #40916c;
+      --moss: #52b788;
+      --mint: #95d5b2;
+      --wheat: #f4a261;
+      --sun: #e9c46a;
+      --sky: #457b9d;
+      --cream: #fefae0;
+      --parchment: #f8f3e8;
+      --ink: #2d2416;
+      --muted: #6b7c6a;
+      --card-bg: #ffffff;
+      --border: rgba(45,106,79,0.18);
+      --shadow: 0 4px 24px rgba(29,56,36,0.10);
+      --shadow-lg: 0 12px 48px rgba(29,56,36,0.18);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    /* ── Reset & Base ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--parchment);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Typography ────────────────────────────────────────────── */
+    h1, h2, h3 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+    .hindi { font-family: 'Noto Sans Devanagari', serif; }
+
+    /* ── Page System ────────────────────────────────────────────── */
+    .page { display: none; min-height: 100vh; }
+    .page.active { display: block; }
+    .page-inner { max-width: 520px; margin: 0 auto; padding: 0 16px 100px; }
+
+    /* ── Navigation Bar ─────────────────────────────────────────── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--forest);
+      padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px; color: white; text-decoration: none;
+    }
+    .nav-logo-icon { font-size: 28px; }
+    .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 18px; }
+    .nav-logo-sub { font-size: 11px; color: var(--mint); letter-spacing: 0.5px; }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .nav-btn {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+      color: white; padding: 7px 14px; border-radius: 20px; cursor: pointer;
+      font-size: 13px; font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.22); }
+    .nav-btn.primary-nav { background: var(--wheat); border-color: var(--wheat); color: var(--soil); font-weight: 600; }
+
+    /* ── Bottom Tab Bar ─────────────────────────────────────────── */
+    .tab-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+      background: white; border-top: 1px solid var(--border);
+      display: none; grid-template-columns: repeat(6, 1fr);
+      padding: 8px 4px 12px;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+    }
+    .tab-bar.visible { display: grid; }
+    .tab-item {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      cursor: pointer; padding: 6px 2px; border-radius: var(--radius-sm);
+      transition: all 0.2s; border: none; background: transparent;
+    }
+    .tab-item .tab-icon { font-size: 20px; }
+    .tab-item .tab-label { font-size: 9px; color: var(--muted); font-weight: 500; letter-spacing: 0.3px; }
+    .tab-item.active .tab-label { color: var(--leaf); }
+    .tab-item.active .tab-icon { filter: saturate(1.5); transform: scale(1.1); }
+
+    /* ── Hero Section ───────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(160deg, var(--forest) 0%, var(--leaf) 60%, var(--moss) 100%);
+      padding: 100px 24px 40px;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-tag {
+      display: inline-block; background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(4px);
+      color: var(--mint); padding: 5px 14px; border-radius: 20px;
+      font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero h1 { color: white; font-size: clamp(26px, 6vw, 38px); margin-bottom: 8px; }
+    .hero-sub { color: rgba(255,255,255,0.78); font-size: 15px; margin-bottom: 28px; line-height: 1.5; }
+    .hero-cta {
+      display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+    }
+    .btn-hero {
+      padding: 13px 28px; border-radius: 50px; font-weight: 600; font-size: 15px;
+      cursor: pointer; border: none; transition: all 0.25s; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-hero.primary { background: var(--wheat); color: var(--soil); }
+    .btn-hero.primary:hover { background: var(--sun); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(244,162,97,0.4); }
+    .btn-hero.secondary { background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-hero.secondary:hover { background: rgba(255,255,255,0.25); }
+
+    /* ── Stats Strip ─────────────────────────────────────────────── */
+    .stats-strip {
+      background: white; padding: 20px 24px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .stat-item { text-align: center; padding: 8px; }
+    .stat-num { font-size: 22px; font-weight: 700; color: var(--leaf); font-family: 'Playfair Display', serif; }
+    .stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* ── Section Headers ─────────────────────────────────────────── */
+    .section-head { padding: 28px 0 16px; }
+    .section-head h2 { font-size: 22px; color: var(--forest); }
+    .section-head p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    /* ── Cards ───────────────────────────────────────────────────── */
+    .card {
+      background: var(--card-bg); border-radius: var(--radius);
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+      overflow: hidden; margin-bottom: 16px;
+    }
+    .card-header {
+      background: linear-gradient(135deg, var(--forest), var(--sprout));
+      padding: 18px 20px; color: white;
+    }
+    .card-header h3 { font-size: 17px; font-family: 'Playfair Display', serif; }
+    .card-header p { font-size: 12px; opacity: 0.8; margin-top: 3px; }
+    .card-body { padding: 20px; }
+
+    /* ── Feature Grid ────────────────────────────────────────────── */
+    .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 4px 0 20px; }
+    .feature-card {
+      background: white; border-radius: var(--radius);
+      border: 1px solid var(--border); padding: 20px 16px;
+      cursor: pointer; transition: all 0.25s; box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--moss); }
+    .feature-card:active { transform: scale(0.97); }
+    .feature-icon { font-size: 36px; margin-bottom: 10px; display: block; }
+    .feature-title { font-size: 14px; font-weight: 600; color: var(--forest); }
+    .feature-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    /* ── Forms ───────────────────────────────────────────────────── */
+    .form-group { margin-bottom: 18px; }
+    .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--forest); margin-bottom: 7px; }
+    .form-control {
+      width: 100%; padding: 13px 16px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); background: white; font-size: 15px;
+      font-family: 'DM Sans', sans-serif; color: var(--ink); transition: all 0.2s;
+      appearance: none;
+    }
+    .form-control:focus { outline: none; border-color: var(--sprout); box-shadow: 0 0 0 3px rgba(64,145,108,0.12); }
+    .form-control::placeholder { color: #aab5a8; }
+    select.form-control { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7c6a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; }
+
+    /* ── Buttons ─────────────────────────────────────────────────── */
+    .btn {
+      display: block; width: 100%; padding: 15px; border-radius: 50px;
+      border: none; font-weight: 600; font-size: 15px; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; transition: all 0.25s; text-align: center;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--leaf), var(--sprout)); color: white; }
+    .btn-primary:hover { box-shadow: 0 6px 20px rgba(45,106,79,0.35); transform: translateY(-1px); }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-secondary { background: white; color: var(--leaf); border: 2px solid var(--leaf); }
+    .btn-secondary:hover { background: var(--cream); }
+    .btn-warning { background: linear-gradient(135deg, var(--wheat), var(--sun)); color: var(--soil); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; }
+
+    /* ── Auth Pages ──────────────────────────────────────────────── */
+    .auth-page {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--forest) 0%, var(--leaf) 100%);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 40px 24px;
+    }
+    .auth-logo { text-align: center; margin-bottom: 32px; }
+    .auth-logo-icon { font-size: 56px; display: block; margin-bottom: 8px; }
+    .auth-logo h1 { color: white; font-size: 32px; }
+    .auth-logo p { color: rgba(255,255,255,0.7); font-size: 14px; margin-top: 4px; }
+    .auth-card {
+      background: white; border-radius: 24px; padding: 28px 24px;
+      box-shadow: var(--shadow-lg);
+    }
+    .auth-tabs { display: flex; background: var(--parchment); border-radius: 12px; padding: 4px; margin-bottom: 24px; }
+    .auth-tab {
+      flex: 1; text-align: center; padding: 10px; border-radius: 9px; cursor: pointer;
+      font-weight: 600; font-size: 14px; color: var(--muted); transition: all 0.2s; border: none; background: transparent;
+    }
+    .auth-tab.active { background: white; color: var(--forest); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+
+    /* ── Alert / Toast ───────────────────────────────────────────── */
+    .alert {
+      padding: 13px 16px; border-radius: var(--radius-sm); margin-bottom: 16px;
+      font-size: 14px; display: flex; align-items: flex-start; gap: 10px;
+    }
+    .alert-success { background: #d1fae5; color: #065f46; border-left: 4px solid #10b981; }
+    .alert-error   { background: #fee2e2; color: #991b1b; border-left: 4px solid #ef4444; }
+    .alert-info    { background: #dbeafe; color: #1e40af; border-left: 4px solid #3b82f6; }
+    .toast {
+      position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(100px);
+      background: var(--soil); color: white; padding: 12px 24px; border-radius: 50px;
+      font-size: 14px; z-index: 999; transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+      white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── Result Cards ────────────────────────────────────────────── */
+    .crop-result {
+      background: white; border-radius: var(--radius); border: 1px solid var(--border);
+      padding: 18px; margin-bottom: 12px; display: flex; gap: 14px; align-items: flex-start;
+      box-shadow: var(--shadow); animation: slideUp 0.3s ease;
+    }
+    .crop-icon { font-size: 40px; flex-shrink: 0; }
+    .crop-info h4 { font-size: 16px; font-weight: 600; color: var(--forest); }
+    .crop-info .crop-hindi { font-family: 'Noto Sans Devanagari', sans-serif; font-size: 14px; color: var(--sprout); }
+    .crop-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .crop-tag {
+      font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 500;
+    }
+    .tag-green  { background: #d1fae5; color: #065f46; }
+    .tag-amber  { background: #fef3c7; color: #92400e; }
+    .tag-blue   { background: #dbeafe; color: #1e3a8a; }
+    .tag-purple { background: #ede9fe; color: #5b21b6; }
+    .suitability-high { background: #d1fae5; color: #065f46; }
+    .suitability-moderate { background: #fef3c7; color: #92400e; }
+
+    /* ── Market Price Table ──────────────────────────────────────── */
+    .price-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .price-table th { background: var(--forest); color: white; padding: 10px 12px; text-align: left; font-weight: 600; font-size: 12px; }
+    .price-table th:first-child { border-radius: 8px 0 0 8px; }
+    .price-table th:last-child  { border-radius: 0 8px 8px 0; }
+    .price-table td { padding: 11px 12px; border-bottom: 1px solid #f0f0f0; }
+    .price-table tr:last-child td { border-bottom: none; }
+    .price-table tr:hover td { background: #f9fef9; }
+    .price-up   { color: #059669; font-weight: 600; }
+    .price-down { color: #dc2626; font-weight: 600; }
+
+    /* ── Weather Card ────────────────────────────────────────────── */
+    .weather-main {
+      background: linear-gradient(135deg, #1a6b9e, #2196c4);
+      border-radius: var(--radius); padding: 24px;
+      color: white; text-align: center; margin-bottom: 16px;
+      box-shadow: 0 8px 32px rgba(26,107,158,0.3);
+    }
+    .weather-city { font-size: 18px; font-weight: 600; opacity: 0.9; }
+    .weather-temp { font-size: 64px; font-weight: 700; line-height: 1; margin: 8px 0; font-family: 'Playfair Display', serif; }
+    .weather-cond { font-size: 16px; opacity: 0.85; }
+    .weather-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+    .weather-item { background: rgba(255,255,255,0.15); backdrop-filter: blur(4px); border-radius: 12px; padding: 12px; text-align: center; }
+    .weather-item-val { font-size: 20px; font-weight: 700; }
+    .weather-item-label { font-size: 11px; opacity: 0.8; margin-top: 3px; }
+    .forecast-row { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 12px; }
+    .forecast-day {
+      flex-shrink: 0; background: white; border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 12px; text-align: center; min-width: 80px;
+    }
+    .forecast-day-name { font-size: 12px; font-weight: 600; color: var(--forest); }
+    .forecast-day-icon { font-size: 24px; margin: 8px 0; }
+    .forecast-temps { font-size: 12px; color: var(--muted); }
+
+    /* ── Scheme Cards ────────────────────────────────────────────── */
+    .scheme-card {
+      background: white; border-radius: var(--radius);
+      border: 1px solid var(--border); overflow: hidden;
+      margin-bottom: 14px; box-shadow: var(--shadow);
+    }
+    .scheme-head {
+      padding: 16px 18px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .scheme-name { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--forest); }
+    .scheme-badge {
+      font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px;
+      background: #d1fae5; color: #065f46; letter-spacing: 0.5px; text-transform: uppercase;
+    }
+    .scheme-body { padding: 16px 18px; }
+    .scheme-benefit { font-size: 14px; font-weight: 600; color: var(--sprout); margin-bottom: 10px; }
+    .scheme-info { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .scheme-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .scheme-tag { font-size: 11px; padding: 3px 10px; border-radius: 20px; background: var(--parchment); color: var(--muted); }
+    .scheme-footer { padding: 12px 18px; background: var(--parchment); display: flex; gap: 10px; flex-wrap: wrap; }
+    .scheme-link {
+      font-size: 12px; color: var(--sky); text-decoration: none; font-weight: 600;
+      display: flex; align-items: center; gap: 4px;
+    }
+
+    /* ── Profile ─────────────────────────────────────────────────── */
+    .profile-avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--leaf), var(--moss));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px; margin: 0 auto 16px;
+    }
+    .profile-name { font-size: 22px; font-family: 'Playfair Display', serif; color: var(--forest); text-align: center; }
+    .profile-role { text-align: center; color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .profile-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 20px 0; }
+    .profile-stat { background: white; border-radius: var(--radius-sm); border: 1px solid var(--border); padding: 16px; text-align: center; }
+    .profile-stat-val { font-size: 24px; font-weight: 700; color: var(--leaf); font-family: 'Playfair Display', serif; }
+    .profile-stat-label { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .menu-item {
+      display: flex; align-items: center; gap: 14px; padding: 16px 20px;
+      background: white; border-radius: var(--radius-sm); margin-bottom: 8px;
+      border: 1px solid var(--border); cursor: pointer; transition: all 0.2s;
+    }
+    .menu-item:hover { border-color: var(--moss); background: #f9fef9; }
+    .menu-item-icon { font-size: 22px; }
+    .menu-item-text { flex: 1; }
+    .menu-item-title { font-size: 15px; font-weight: 600; color: var(--ink); }
+    .menu-item-sub   { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .menu-item-arrow { color: var(--muted); font-size: 18px; }
+
+    /* ── File Upload Zone ────────────────────────────────────────── */
+    .upload-zone {
+      border: 2.5px dashed var(--moss); border-radius: var(--radius);
+      padding: 36px 24px; text-align: center; cursor: pointer;
+      background: #f0fdf4; transition: all 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .upload-zone:hover { background: #dcfce7; border-color: var(--sprout); }
+    .upload-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .upload-icon { font-size: 48px; margin-bottom: 12px; display: block; }
+    .upload-text { font-size: 15px; font-weight: 600; color: var(--forest); }
+    .upload-sub  { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .upload-preview {
+      width: 100%; max-height: 200px; object-fit: cover;
+      border-radius: var(--radius-sm); margin-top: 12px;
+    }
+
+    /* ── Loading Spinner ─────────────────────────────────────────── */
+    .spinner {
+      width: 32px; height: 32px; border: 3px solid var(--border);
+      border-top-color: var(--leaf); border-radius: 50%;
+      animation: spin 0.8s linear infinite; margin: 0 auto;
+    }
+    .loading-state { text-align: center; padding: 32px; color: var(--muted); }
+
+    /* ── Animations ──────────────────────────────────────────────── */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+    .pulse { animation: pulse 1.5s ease-in-out infinite; }
+
+    /* ── Utility ─────────────────────────────────────────────────── */
+    .hidden { display: none !important; }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; }
+    .text-center { text-align: center; }
+    .mt-16 { margin-top: 16px; }
+    .mt-8  { margin-top: 8px; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+    .text-leaf { color: var(--leaf); }
+    .text-muted { color: var(--muted); font-size: 13px; }
+    .fw-600 { font-weight: 600; }
+    .page-top-pad { padding-top: 80px; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════ TOAST ═══════════════════════════════════════════════ -->
+<div id="toast" class="toast"></div>
+
+<!-- ═══════════════════ NAVBAR ══════════════════════════════════════════════ -->
+<nav class="navbar" id="mainNav">
+  <a href="#" class="nav-logo" onclick="navigate('home')">
+    <span class="nav-logo-icon">🌾</span>
+    <div>
+      <div class="nav-logo-text">Kisaan Mitra</div>
+      <div class="nav-logo-sub hindi">किसान मित्र</div>
+    </div>
+  </a>
+  <div class="nav-actions" id="navActions">
+    <button class="nav-btn" onclick="navigate('login')">Login</button>
+    <button class="nav-btn primary-nav" onclick="navigate('register')">Join Free</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════ BOTTOM TAB BAR ══════════════════════════════════════ -->
+<div class="tab-bar" id="tabBar">
+  <button class="tab-item active" onclick="navigate('dashboard')" data-page="dashboard">
+    <span class="tab-icon">🏠</span>
+    <span class="tab-label">Home</span>
+  </button>
+  <button class="tab-item" onclick="navigate('crops')" data-page="crops">
+    <span class="tab-icon">🌱</span>
+    <span class="tab-label">Crops</span>
+  </button>
+  <button class="tab-item" onclick="navigate('market')" data-page="market">
+    <span class="tab-icon">📊</span>
+    <span class="tab-label">Market</span>
+  </button>
+  <button class="tab-item" onclick="navigate('pest')" data-page="pest">
+    <span class="tab-icon">🔍</span>
+    <span class="tab-label">Pest</span>
+  </button>
+  <button class="tab-item" onclick="navigate('schemes')" data-page="schemes">
+    <span class="tab-icon">📋</span>
+    <span class="tab-label">Schemes</span>
+  </button>
+  <button class="tab-item" onclick="navigate('profile')" data-page="profile">
+    <span class="tab-icon">👤</span>
+    <span class="tab-label">Profile</span>
+  </button>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- PAGE: HOME (Landing)                                                       -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <span class="hero-tag">🇮🇳 Made for Indian Farmers</span>
+    <h1>Your Smart<br>Farming Companion</h1>
+    <p class="hero-sub hindi">खेती को बनाएं आसान और फायदेमंद<br>
+      <span style="font-family:'DM Sans',sans-serif;font-size:13px">AI-powered crop advice, market prices & more</span>
+    </p>
+    <div class="hero-cta">
+      <button class="btn-hero primary" onclick="navigate('register')">🚀 Get Started Free</button>
+      <button class="btn-hero secondary" onclick="navigate('login')">Login</button>
+    </div>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stat-item">
+      <div class="stat-num">12+</div>
+      <div class="stat-label">Crops Covered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">8</div>
+      <div class="stat-label">Govt. Schemes</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">7</div>
+      <div class="stat-label">Pests/Diseases</div>
+    </div>
+  </div>
+
+  <div class="page-inner">
+    <div class="section-head">
+      <h2>Everything You Need</h2>
+      <p>From sowing to selling — we've got you covered</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card" onclick="navigate('register')">
+        <span class="feature-icon">🌱</span>
+        <div class="feature-title">Crop Advisor</div>
+        <div class="feature-sub hindi">फसल सलाह</div>
+      </div>
+      <div class="feature-card" onclick="navigate('register')">
+        <span class="feature-icon">📊</span>
+        <div class="feature-title">Market Rates</div>
+        <div class="feature-sub hindi">मंडी भाव</div>
+      </div>
+      <div class="feature-card" onclick="navigate('register')">
+        <span class="feature-icon">🔬</span>
+        <div class="feature-title">Pest Detect</div>
+        <div class="feature-sub hindi">कीट पहचान</div>
+      </div>
+      <div class="feature-card" onclick="navigate('register')">
+        <span class="feature-icon">🌤️</span>
+        <div class="feature-title">Weather</div>
+        <div class="feature-sub hindi">मौसम जानकारी</div>
+      </div>
+      <div class="feature-card" onclick="navigate('register')">
+        <span class="feature-icon">🏛️</span>
+        <div class="feature-title">Govt. Schemes</div>
+        <div class="feature-sub hindi">सरकारी योजनाएं</div>
+      </div>
+      <div class="feature-card" onclick="navigate('register')">
+        <span class="feature-icon">📞</span>
+        <div class="feature-title">Expert Help</div>
+        <div class="feature-sub hindi">विशेषज्ञ सलाह</div>
+      </div>
+    </div>
+
+    <div class="card" style="background:linear-gradient(135deg,#fef9e7,#fdebd0);border-color:#f4d03f">
+      <div class="card-body" style="display:flex;gap:14px;align-items:center">
+        <span style="font-size:36px">📞</span>
+        <div>
+          <div style="font-weight:700;font-size:15px;color:#7d4c0d">Kisan Call Centre</div>
+          <div style="font-size:22px;font-weight:800;color:#e74c3c;margin:4px 0">1800-180-1551</div>
+          <div style="font-size:12px;color:#7d4c0d">Free helpline • Available in 22 languages</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- PAGE: LOGIN                                                                -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div id="page-login" class="page">
+  <div class="auth-page">
+    <div class="auth-logo">
+      <span class="auth-logo-icon">🌾</span>
+      <h1>Kisaan Mitra</h1>
+      <p class="hindi">किसान मित्र में आपका स्वागत है</p>
+    </div>
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+        <button class="auth-tab" onclick="navigate('register')">Register</button>
+      </div>
+      <div id="login-alert"></div>
+      <div class="form-group">
+        <label class="form-label">📱 Mobile Number</label>
+        <input type="tel" id="loginPhone" class="form-control" placeholder="10-digit mobile number" maxlength="10" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">🔒 Password</label>
+        <input type="password" id="loginPassword" class="form-control" placeholder="Your password" />
+      </div>
+      <button class="btn btn-primary" id="loginBtn" onclick="handleLogin()">Login to Your Farm Dashboard</button>
+      <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--muted)">
+        New farmer? <a href="#" style="color:var(--leaf);font-weight:600" onclick="navigate('register')">Register Free</a>
+      </p>
+      <div style="background:#f0fdf4;border-radius:10px;padding:12px;margin-top:14px">
+        <p style="font-size:12px;color:var(--muted);text-align:center">
+          Demo credentials: Phone <strong>9876543210</strong> · Password <strong>Admin@123</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- PAGE: REGISTER                                                             -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div id="page-register" class="page">
+  <div class="auth-page">
+    <div class="auth-logo">
+      <span class="auth-logo-icon">🌱</span>
+      <h1>Join Free</h1>
+      <p>Create your farmer account</p>
+    </div>
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab" onclick="navigate('login')">Login</button>
+        <button class="auth-tab active">Register</button>
+      </div>
+      <div id="register-alert"></div>
+      <div class="form-group">
+        <label class="form-label">👤 Full Name</label>
+        <input type="text" id="regName" class="form-control" placeholder="Your full name" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">📱 Mobile Number</label>
+        <input type="tel" id="regPhone" class="form-control" placeholder="10-digit mobile number" maxlength="10" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">📧 Email (optional)</label>
+        <input type="email" id="regEmail" class="form-control" placeholder="your@email.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">🗺️ State</label>
+        <select id="regState" class="form-control">
+          <option value="">Select your state</option>
+          <option>Andhra Pradesh</option><option>Bihar</option><option>Gujarat</option>
+          <option>Haryana</option><option>Karnataka</option><option>Kerala</option>
+          <option>Madhya Pradesh</option><option>Maharashtra</option><option>Odisha</option>
+          <option>Punjab</option><option>Rajasthan</option><option>Tamil Nadu</option>
+          <option>Telangana</option><option>Uttar Pradesh</option><option>West Bengal</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">🌐 Preferred Language</label>
+        <select id="regLang" class="form-control">
+          <option value="english">English</option>
+          <option value="hindi">हिंदी (Hindi)</option>
+          <option value="telugu">తెలుగు (Telugu)</option>
+          <option value="marathi">मराठी (Marathi)</option>
+          <option value="punjabi">ਪੰਜਾਬੀ (Punjabi)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">🔒 Password</label>
+        <input type="password" id="regPassword" class="form-control" placeholder="Minimum 6 characters" />
+      </div>
+      <button class="btn btn-primary" id="regBtn" onclick="handleRegister()">Create My Farm Account 🌾</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- PAGE: DASHBOARD                                                            -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div id="page-dashboard" class="page page-top-pad">
+  <div class="page-inner">
+    <div style="padding:16px 0 8px">
+      <div style="font-size:14px;color:var(--muted)" id="dash-greeting">Good morning,</div>
+      <h2 style="font-size:24px;color:var(--forest)" id="dash-name">Farmer</h2>
+      <div style="font-size:12px;color:var(--muted)" id="dash-location">📍 Your location</div>
+    </div>
+
+    <!-- Quick Weather Card -->
+    <div id="dash-weather" class="card" style="background:linear-gradient(135deg,#1a6b9e,#2196c4);color:white;cursor:pointer" onclick="navigate('weather')">
+      <div class="card-body" style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:12px;opacity:0.8">Today's Weather</div>
+          <div style="font-size:28px;font-weight:700" id="dash-temp">--°C</div>
+          <div style="font-size:13px;opacity:0.85" id="dash-cond">Loading...</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:48px" id="dash-weather-icon">⛅</div>
+          <div style="font-size:11px;opacity:0.7" id="dash-weather-city">Tap for details →</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" style="padding-top:16px">
+      <h2>Quick Actions</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card" onclick="navigate('crops')">
+        <span class="feature-icon">🌱</span>
+        <div class="feature-title">Crop Advisor</div>
+        <div class="feature-sub">Get recommendations</div>
+      </div>
+      <div class="feature-card" onclick="navigate('market')">
+        <span class="feature-icon">📊</span>
+        <div class="feature-title">Market Prices</div>
+        <div class="feature-sub">Check mandi rates</div>
+      </div>
+      <div class="feature-card" onclick="navigate('pest')">
+        <span class="feature-icon">🔬</span>
+        <div class="feature-title">Pest Detector</div>
+        <div class="feature-sub">Upload crop photo</div>
+      </div>
+      <div class="feature-card" onclick="navigate('weather')">
+        <span class="feature-icon">🌤️</span>
+        <div class="feature-title">Weather</div>
+        <div class="feature-sub">5-day forecast</div>
+      </div>
+      <div class="feature-card" onclick="navigate('schemes')">
+        <span class="feature-icon">🏛️</span>
+        <div class="feature-title">Schemes</div>
+        <div class="feature-sub">₹6000 PM-KISAN</div>
+      </div>
+      <div class="feature-card" onclick="navigate('profile')">
+        <span class="feature-icon">👤</span>
+        <div class="feature-title">Profile</div>
+        <div class="feature-sub">Settings</div>
+      </div>
+    </div>
+
+    <!-- MSP Banner -->
+    <div class="card" style="background:linear-gradient(135deg,#fff9e6,#fef3c7);border-color:var(--sun)">
+      <div class="card-body">
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <span style="font-size:28px">📌</span>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#92400e">MSP 2024-25 (Key Crops)</div>
+            <div style="font-size:12px;color:#78350f;margin-top:6px;line-height:1.6">
+              🌾 Wheat: ₹2,275/qtl &nbsp;|&nbsp; Paddy: ₹2,183/qtl<br>
+              🌻 Mustard: ₹5,650/qtl &nbsp;|&nbsp; Cotton: ₹6,620/qtl
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- PAGE: CROPS ADVISOR                                                        -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div id="page-crops" class="page page-top-pad">
+  <div class="page-inner">
+    <div class="section-head">
+      <h2>🌱 Crop Advisor</h2>
+      <p class="hindi">मिट्टी और मौसम के अनुसार फसल चुनें</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Find Best Crops for Your Farm</h3>
+        <p>Fill in details for AI-powered suggestions</p>
+      </div>
+      <div class="card-body">
+        <div id="crop-alert"></div>
+        <div class="form-group">
+          <label class="form-label">🌍 State / राज्य</label>
+          <select id="cropState" class="form-control">
+            <option value="">Select your state</option>
+            <option>Andhra Pradesh</option><option>Bihar</option><option>Gujarat</option>
+            <option>Haryana</option><option>Karnataka</option><option>Madhya Pradesh</option>
+            <option>Maharashtra</option><option>Odisha</option><option>Punjab</option>
+            <option>Rajasthan</option><option>Tamil Nadu</option><option>Telangana</option>
+            <option>Uttar Pradesh</option><option>West Bengal</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">🌱 Soil Type / मिट्टी का प्रकार</label>
+          <select id="cropSoil" class="form-control">
+            <option value="">Select soil type</option>
+            <option value="alluvial">Alluvial (जलोढ़) – North plains</option>
+            <option value="black">Black/Regur (काली) – Maharashtra, MP</option>
+            <option value="loamy">Loamy (दोमट) – General</option>
+            <option value="clay">Clay (चिकनी मिट्टी)</option>
+            <option value="sandy">Sandy (बालू) – Rajasthan</option>
+            <option value="sandy-loam">Sandy Loam (हल्की दोमट)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">📅 Season / ऋतु</label>
+          <select id="cropSeason" class="form-control">
+            <option value="">Select season</option>
+            <option value="kharif">Kharif (Jun–Nov) – खरीफ</option>
+            <option value="rabi">Rabi (Nov–Apr) – रबी</option>
+            <option value="zaid">Zaid (Apr–Jun) – जायद</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">🌧️ Rainfall / वर्षा (optional)</label>
+          <select id="cropRainfall" class="form-control">
+            <option value="">Select rainfall level</option>
+            <option value="low">Low (< 500mm) – कम</option>
+            <option value="moderate">Moderate (500–1000mm) – मध्यम</option>
+            <option value="high">High (> 1000mm) – अधिक</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="cropBtn" onclick="getCropRecommendations()">
+          🌾 Get Crop Recommendations
+        </button>
+      </div>
+    </div>
+
+    <div id="crop-results"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- PAGE: MARKET PRICES                                                        -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div id="page-market" class="page page-top-pad">
+  <div class="page-inner">
+    <div class="section-head">
+      <h2>📊 Mandi Prices</h2>
+      <p class="hindi">आज के मंडी भाव देखें</p>
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:16px">
+      <select id="marketState" class="form-control" style="flex:1" onchange="loadMarketPrices()">
+        <option value="">All States</option>
+        <option>Punjab</option><option>Haryana</option><option>Uttar Pradesh</option>
+        <option>Maharashtra</option><option>Madhya Pradesh</option><option>Rajasthan</option>
+        <option>Telangana</option><option>Karnataka</option>
+      </select>
+      <input type="text" id="marketSearch" class="form-control" style="flex:1" placeholder="Search crop..." oninput="loadMarketPrices()" />
+    </div>
+    <div id="market-table-wrap">
+      <div class="loading-state"><div class="spinner"></div><p style="margin-top:12px">Loading prices...</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- PAGE: PEST DETECTOR                                                        -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div id="page-pest" class="page page-top-pad">
+  <div class="page-inner">
+    <div class="section-head">
+      <h2>🔬 Pest Detector</h2>
+      <p class="hindi">फसल की फोटो से कीट/बीमारी पहचानें</p>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>Upload Crop Photo</h3>
+        <p>AI analyzes your crop for pests & diseases</p>
+      </div>
+      <div class="card-body">
+        <div id="pest-alert"></div>
+        <div class="form-group">
+          <label class="form-label">🌿 Crop Type (optional)</label>
+          <select id="pestCrop" class="form-control">
+            <option value="">Select crop (for better accuracy)</option>
+            <option value="rice">Rice / Paddy (धान)</option>
+            <option value="wheat">Wheat (गेहूं)</option>
+            <option value="cotton">Cotton (कपास)</option>
+            <option value="maize">Maize / Corn (मक्का)</option>
+            <option value="tomato">Tomato (टमाटर)</option>
+            <option value="potato">Potato (आलू)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">📸 Upload Leaf/Plant Photo</label>
+          <div class="upload-zone" id="uploadZone">
+            <input type="file" id="pestImage" accept="image/*" onchange="previewImage(event)" />
+            <span class="upload-icon" id="uploadIcon">📷</span>
+            <div class="upload-text" id="uploadText">Tap to capture or upload photo</div>
+            <div class="upload-sub">JPG/PNG/WebP · Max 5MB</div>
+            <img id="imagePreview" class="upload-preview hidden" />
+          </div>
+        </div>
+        <button class="btn btn-warning" id="pestBtn" onclick="detectPest()">🔍 Analyze My Crop</button>
+      </div>
+    </div>
+    <div id="pest-results"></div>
+    <!-- Static pest guide -->
+    <div class="section-head">
+      <h2>Common Crop Problems</h2>
+      <p>Quick reference guide</p>
+    </div>
+    <div id="pest-guide"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- PAGE: WEATHER                                                              -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div id="page-weather" class="page page-top-pad">
+  <div class="page-inner">
+    <div class="section-head">
+      <h2>🌤️ Weather Forecast</h2>
+      <p class="hindi">मौसम की जानकारी और खेती की सलाह</p>
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:20px">
+      <input type="text" id="weatherCity" class="form-control" placeholder="Enter your city / अपना शहर लिखें" value="Ludhiana" style="flex:1" />
+      <button class="btn btn-primary" style="width:auto;padding:0 20px;border-radius:12px" onclick="loadWeather()">Go</button>
+    </div>
+    <div id="weather-content">
+      <div class="loading-state"><div class="spinner"></div><p style="margin-top:12px">Fetching weather...</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- PAGE: SCHEMES                                                              -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div id="page-schemes" class="page page-top-pad">
+  <div class="page-inner">
+    <div class="section-head">
+      <h2>🏛️ Govt. Schemes</h2>
+      <p class="hindi">किसानों के लिए सरकारी योजनाएं</p>
+    </div>
+    <select id="schemeFilter" class="form-control" style="margin-bottom:16px" onchange="loadSchemes()">
+      <option value="">All Categories</option>
+      <option value="income_support">Income Support</option>
+      <option value="crop_insurance">Crop Insurance</option>
+      <option value="credit">Credit & Loans</option>
+      <option value="market_access">Market Access</option>
+      <option value="irrigation">Irrigation</option>
+      <option value="organic_farming">Organic Farming</option>
+      <option value="mechanization">Mechanization</option>
+    </select>
+    <div id="schemes-content">
+      <div class="loading-state"><div class="spinner"></div><p style="margin-top:12px">Loading schemes...</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- PAGE: PROFILE                                                              -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div id="page-profile" class="page page-top-pad">
+  <div class="page-inner">
+    <div style="padding:20px 0;text-align:center">
+      <div class="profile-avatar">🧑‍🌾</div>
+      <div class="profile-name" id="profileName">Farmer</div>
+      <div class="profile-role" id="profileRole">👨‍🌾 Farmer Member</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px" id="profilePhone"></div>
+    </div>
+    <div class="profile-grid">
+      <div class="profile-stat"><div class="profile-stat-val">3</div><div class="profile-stat-label">Recommendations</div></div>
+      <div class="profile-stat"><div class="profile-stat-val">1</div><div class="profile-stat-label">Detections</div></div>
+    </div>
+    <div class="menu-item" onclick="navigate('crops')">
+      <span class="menu-item-icon">🌱</span>
+      <div class="menu-item-text"><div class="menu-item-title">Crop Advisor</div><div class="menu-item-sub">Get crop recommendations</div></div>
+      <span class="menu-item-arrow">›</span>
+    </div>
+    <div class="menu-item" onclick="navigate('market')">
+      <span class="menu-item-icon">📊</span>
+      <div class="menu-item-text"><div class="menu-item-title">Market Prices</div><div class="menu-item-sub">Today's mandi rates</div></div>
+      <span class="menu-item-arrow">›</span>
+    </div>
+    <div class="menu-item" onclick="navigate('pest')">
+      <span class="menu-item-icon">🔬</span>
+      <div class="menu-item-text"><div class="menu-item-title">Pest Detector</div><div class="menu-item-sub">Upload crop photo</div></div>
+      <span class="menu-item-arrow">›</span>
+    </div>
+    <div class="menu-item" onclick="navigate('schemes')">
+      <span class="menu-item-icon">🏛️</span>
+      <div class="menu-item-text"><div class="menu-item-title">Government Schemes</div><div class="menu-item-sub">PM-KISAN, PMFBY & more</div></div>
+      <span class="menu-item-arrow">›</span>
+    </div>
+    <hr class="divider">
+    <div class="menu-item" onclick="logout()" style="border-color:#fee2e2">
+      <span class="menu-item-icon">🚪</span>
+      <div class="menu-item-text"><div class="menu-item-title" style="color:#dc2626">Logout</div></div>
+      <span class="menu-item-arrow" style="color:#dc2626">›</span>
+    </div>
+    <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:20px">
+      Kisaan Mitra v1.0.0 · Made with ❤️ for Indian Farmers<br>
+      API Docs: <a href="/api/docs" target="_blank" style="color:var(--leaf)">/api/docs</a>
+    </p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- JAVASCRIPT                                                                 -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<script>
+const API_BASE = '/api';
+let token = localStorage.getItem('km_token') || null;
+let currentUser = JSON.parse(localStorage.getItem('km_user') || 'null');
+
+// ── Navigation ────────────────────────────────────────────────────────────────
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById(`page-${page}`);
+  if (target) { target.classList.add('active'); window.scrollTo(0,0); }
+
+  const authPages = ['home','login','register'];
+  const appPages  = ['dashboard','crops','market','pest','weather','schemes','profile'];
+
+  document.getElementById('tabBar').classList.toggle('visible', appPages.includes(page));
+  document.getElementById('mainNav').style.display = authPages.includes(page) ? 'none' : 'flex';
+
+  if (appPages.includes(page)) {
+    document.querySelectorAll('.tab-item').forEach(t => {
+      t.classList.toggle('active', t.dataset.page === page);
+    });
+  }
+
+  // Lazy load data
+  if (page === 'dashboard') loadDashboard();
+  if (page === 'market') loadMarketPrices();
+  if (page === 'weather') loadWeather();
+  if (page === 'schemes') loadSchemes();
+  if (page === 'pest') loadPestGuide();
+  if (page === 'profile') loadProfile();
+}
+
+function switchAuthTab(tab) {
+  navigate(tab);
+}
+
+// ── Auth ─────────────────────────────────────────────────────────────────────
+async function handleLogin() {
+  const phone    = document.getElementById('loginPhone').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const btn      = document.getElementById('loginBtn');
+
+  setAlert('login-alert', '');
+  if (!phone || !password) { setAlert('login-alert', 'Please enter phone and password.', 'error'); return; }
+
+  btn.disabled = true; btn.textContent = 'Logging in...';
+  try {
+    const res = await apiFetch('/auth/login', 'POST', { phone, password }, false);
+    if (res.success) {
+      token = res.token;
+      currentUser = res.user;
+      localStorage.setItem('km_token', token);
+      localStorage.setItem('km_user', JSON.stringify(currentUser));
+      showToast(`Welcome back, ${res.user.name}! 🌾`);
+      navigate('dashboard');
+    } else {
+      setAlert('login-alert', res.message || 'Login failed.', 'error');
+    }
+  } catch(e) {
+    setAlert('login-alert', 'Cannot connect to server. Please try again.', 'error');
+  }
+  btn.disabled = false; btn.textContent = 'Login to Your Farm Dashboard';
+}
+
+async function handleRegister() {
+  const name  = document.getElementById('regName').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const state = document.getElementById('regState').value;
+  const lang  = document.getElementById('regLang').value;
+  const pass  = document.getElementById('regPassword').value;
+  const btn   = document.getElementById('regBtn');
+
+  setAlert('register-alert', '');
+  if (!name || !phone || !pass) { setAlert('register-alert', 'Name, phone and password are required.', 'error'); return; }
+  if (phone.length !== 10 || !/^\d+$/.test(phone)) { setAlert('register-alert', 'Enter a valid 10-digit mobile number.', 'error'); return; }
+  if (pass.length < 6) { setAlert('register-alert', 'Password must be at least 6 characters.', 'error'); return; }
+
+  btn.disabled = true; btn.textContent = 'Creating account...';
+  try {
+    const res = await apiFetch('/auth/register', 'POST', { name, phone, email, password: pass, state, language: lang }, false);
+    if (res.success) {
+      token = res.token;
+      currentUser = res.user;
+      localStorage.setItem('km_token', token);
+      localStorage.setItem('km_user', JSON.stringify(currentUser));
+      showToast(`Welcome to Kisaan Mitra, ${res.user.name}! 🌱`);
+      navigate('dashboard');
+    } else {
+      setAlert('register-alert', res.message || 'Registration failed.', 'error');
+    }
+  } catch(e) {
+    setAlert('register-alert', 'Cannot connect to server. Check if backend is running.', 'error');
+  }
+  btn.disabled = false; btn.textContent = 'Create My Farm Account 🌾';
+}
+
+function logout() {
+  token = null; currentUser = null;
+  localStorage.removeItem('km_token');
+  localStorage.removeItem('km_user');
+  showToast('Logged out successfully.');
+  navigate('home');
+}
+
+// ── Dashboard ─────────────────────────────────────────────────────────────────
+async function loadDashboard() {
+  if (!currentUser) return;
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Namaste 🙏' : hour < 17 ? 'Good Afternoon ☀️' : 'Good Evening 🌙';
+  document.getElementById('dash-greeting').textContent = greeting;
+  document.getElementById('dash-name').textContent = currentUser.name;
+  document.getElementById('dash-location').textContent = `📍 ${currentUser.state || 'India'} ${currentUser.district ? '· ' + currentUser.district : ''}`;
+
+  // Load quick weather
+  const city = currentUser.district || currentUser.state || 'Delhi';
+  try {
+    const w = await apiFetch(`/weather?city=${encodeURIComponent(city)}`, 'GET', null, false);
+    const data = w.data || w;
+    if (data.temperature) {
+      document.getElementById('dash-temp').textContent = `${data.temperature}°C`;
+      document.getElementById('dash-cond').textContent = data.condition;
+      document.getElementById('dash-weather-icon').textContent = getWeatherEmoji(data.condition);
+      document.getElementById('dash-weather-city').textContent = data.city || city;
+    }
+  } catch(e) {}
+}
+
+// ── Crop Recommendations ──────────────────────────────────────────────────────
+async function getCropRecommendations() {
+  const state     = document.getElementById('cropState').value;
+  const soil_type = document.getElementById('cropSoil').value;
+  const season    = document.getElementById('cropSeason').value;
+  const rainfall  = document.getElementById('cropRainfall').value;
+  const btn       = document.getElementById('cropBtn');
+  const results   = document.getElementById('crop-results');
+
+  setAlert('crop-alert', '');
+  if (!state || !soil_type || !season) { setAlert('crop-alert', 'Please select State, Soil Type, and Season.', 'error'); return; }
+
+  btn.disabled = true; btn.textContent = '🔄 Analyzing...';
+  results.innerHTML = '<div class="loading-state"><div class="spinner"></div><p style="margin-top:12px">Finding best crops for your farm...</p></div>';
+
+  try {
+    const res = await apiFetch('/crops/recommend', 'POST', { state, soil_type, season, rainfall }, true);
+    if (res.success && res.recommendations) {
+      results.innerHTML = `
+        <div class="section-head"><h2>${res.recommendations.length} Recommended Crops</h2><p>${res.message}</p></div>
+        ${res.recommendations.map(c => `
+          <div class="crop-result">
+            <span class="crop-icon">${c.icon}</span>
+            <div class="crop-info" style="flex:1">
+              <h4>${c.name}</h4>
+              <div class="crop-hindi">${c.hindi_name}</div>
+              <div class="crop-meta">
+                <span class="crop-tag ${c.suitability_score === 'High' ? 'suitability-high' : 'suitability-moderate'}">${c.suitability_score} Match</span>
+                <span class="crop-tag tag-amber">🌡️ ${c.temperature}</span>
+                <span class="crop-tag tag-blue">⏱️ ${c.duration}</span>
+                <span class="crop-tag tag-green">₹ MSP ${c.msp_per_quintal}</span>
+              </div>
+              <p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5">💡 ${c.cultivation_tips}</p>
+            </div>
+          </div>
+        `).join('')}
+      `;
+    } else {
+      setAlert('crop-alert', res.message || 'No recommendations found.', 'info');
+      results.innerHTML = '';
+    }
+  } catch(e) {
+    results.innerHTML = '';
+    setAlert('crop-alert', 'Failed to get recommendations. Check connection.', 'error');
+  }
+  btn.disabled = false; btn.textContent = '🌾 Get Crop Recommendations';
+}
+
+// ── Market Prices ─────────────────────────────────────────────────────────────
+// Using mock data when API not connected
+const MOCK_PRICES = [
+  { crop_name:'Wheat', variety:'HD-2967', market_name:'Khanna Mandi', state:'Punjab', price_per_quintal:2350, min_price:2200, max_price:2500, date_recorded: new Date().toLocaleDateString('en-IN') },
+  { crop_name:'Paddy', variety:'PR-106', market_name:'Lucknow Mandi', state:'Uttar Pradesh', price_per_quintal:1850, min_price:1700, max_price:2000, date_recorded: new Date().toLocaleDateString('en-IN') },
+  { crop_name:'Cotton', variety:'Bt Cotton', market_name:'Akola Mandi', state:'Maharashtra', price_per_quintal:6800, min_price:6500, max_price:7200, date_recorded: new Date().toLocaleDateString('en-IN') },
+  { crop_name:'Mustard', variety:'RH-749', market_name:'Jaipur Mandi', state:'Rajasthan', price_per_quintal:5800, min_price:5500, max_price:6100, date_recorded: new Date().toLocaleDateString('en-IN') },
+  { crop_name:'Soybean', variety:'JS-335', market_name:'Indore Mandi', state:'Madhya Pradesh', price_per_quintal:4700, min_price:4400, max_price:5000, date_recorded: new Date().toLocaleDateString('en-IN') },
+  { crop_name:'Maize', variety:'HQPM-1', market_name:'Nizamabad Mandi', state:'Telangana', price_per_quintal:2150, min_price:1950, max_price:2350, date_recorded: new Date().toLocaleDateString('en-IN') },
+  { crop_name:'Onion', variety:'Nashik Red', market_name:'Pune APMC', state:'Maharashtra', price_per_quintal:900, min_price:700, max_price:1200, date_recorded: new Date().toLocaleDateString('en-IN') },
+  { crop_name:'Tomato', variety:'Deshi', market_name:'Kolar Mandi', state:'Karnataka', price_per_quintal:650, min_price:450, max_price:900, date_recorded: new Date().toLocaleDateString('en-IN') },
+  { crop_name:'Wheat', variety:'WH-711', market_name:'Karnal Mandi', state:'Haryana', price_per_quintal:2280, min_price:2100, max_price:2420, date_recorded: new Date().toLocaleDateString('en-IN') },
+  { crop_name:'Sugarcane', variety:'Co-0238', market_name:'Muzaffarnagar APMC', state:'Uttar Pradesh', price_per_quintal:355, min_price:315, max_price:380, date_recorded: new Date().toLocaleDateString('en-IN') },
+];
+
+async function loadMarketPrices() {
+  const stateFilter = document.getElementById('marketState')?.value || '';
+  const search = document.getElementById('marketSearch')?.value.toLowerCase() || '';
+  const wrap = document.getElementById('market-table-wrap');
+  if (!wrap) return;
+
+  try {
+    let data = MOCK_PRICES;
+    // Try API first
+    try {
+      const res = await apiFetch(`/market/prices?state=${encodeURIComponent(stateFilter)}&crop=${encodeURIComponent(search)}&limit=50`, 'GET', null, false);
+      if (res.success && res.prices?.length > 0) data = res.prices;
+    } catch(e) {}
+
+    let filtered = data;
+    if (stateFilter) filtered = filtered.filter(p => p.state === stateFilter);
+    if (search) filtered = filtered.filter(p => p.crop_name.toLowerCase().includes(search) || (p.market_name||'').toLowerCase().includes(search));
+
+    if (filtered.length === 0) {
+      wrap.innerHTML = '<div class="loading-state"><p>No prices found. Try different filters.</p></div>';
+      return;
+    }
+
+    wrap.innerHTML = `
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Showing ${filtered.length} records · Last updated: ${new Date().toLocaleDateString('en-IN')}</div>
+      <div style="overflow-x:auto">
+      <table class="price-table">
+        <thead><tr><th>Crop</th><th>Mandi</th><th>State</th><th>₹/Qtl</th></tr></thead>
+        <tbody>
+          ${filtered.map(p => `
+            <tr>
+              <td><strong>${p.crop_name}</strong>${p.variety ? `<br><span style="font-size:11px;color:var(--muted)">${p.variety}</span>` : ''}</td>
+              <td style="font-size:13px">${p.market_name}</td>
+              <td style="font-size:12px;color:var(--muted)">${p.state}</td>
+              <td class="price-up">₹${Number(p.price_per_quintal).toLocaleString('en-IN')}<br>
+                <span style="font-size:10px;color:var(--muted)">↕ ${Number(p.min_price||0).toLocaleString('en-IN')}-${Number(p.max_price||0).toLocaleString('en-IN')}</span>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin-top:10px;text-align:center">Data sourced from Agmarknet · Prices indicative</p>
+    `;
+  } catch(e) {
+    wrap.innerHTML = '<div class="alert alert-error">Failed to load prices.</div>';
+  }
+}
+
+// ── Pest Detection ────────────────────────────────────────────────────────────
+function previewImage(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const preview = document.getElementById('imagePreview');
+  const icon    = document.getElementById('uploadIcon');
+  const text    = document.getElementById('uploadText');
+  preview.src = URL.createObjectURL(file);
+  preview.classList.remove('hidden');
+  icon.style.display = 'none';
+  text.textContent = file.name;
+}
+
+async function detectPest() {
+  const imageInput = document.getElementById('pestImage');
+  const cropType   = document.getElementById('pestCrop').value;
+  const btn        = document.getElementById('pestBtn');
+  const results    = document.getElementById('pest-results');
+
+  setAlert('pest-alert', '');
+  if (!imageInput.files[0]) { setAlert('pest-alert', 'Please select a crop photo first.', 'error'); return; }
+
+  btn.disabled = true; btn.textContent = '🔄 Analyzing...';
+  results.innerHTML = '<div class="loading-state"><div class="spinner"></div><p style="margin-top:12px">AI is analyzing your crop...</p></div>';
+
+  try {
+    const formData = new FormData();
+    formData.append('image', imageInput.files[0]);
+    if (cropType) formData.append('crop_type', cropType);
+
+    const raw = await fetch(`${API_BASE}/pest/detect`, {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${token}` },
+      body: formData,
+    });
+    const res = await raw.json();
+
+    if (res.success) {
+      const a = res.analysis;
+      const d = a.detected_issue;
+      const r = a.recommendations;
+      results.innerHTML = `
+        <div class="card" style="animation:slideUp 0.4s ease">
+          <div class="card-header" style="background:${d.severity==='high'?'linear-gradient(135deg,#991b1b,#dc2626)':'linear-gradient(135deg,#92400e,#d97706)'}">
+            <h3>🔬 Detection Result</h3>
+            <p>Confidence: ${a.confidence_percentage}%</p>
+          </div>
+          <div class="card-body">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+              <div>
+                <h3 style="font-size:20px;color:var(--forest)">${d.name}</h3>
+                <div class="hindi" style="color:var(--sprout);font-size:15px">${d.hindi_name}</div>
+              </div>
+              <span class="crop-tag ${d.severity==='high'?'tag-purple':'tag-amber'}" style="font-size:12px;padding:5px 12px">${d.severity.toUpperCase()}</span>
+            </div>
+            <div style="font-size:13px;color:var(--muted);margin-bottom:8px">
+              <strong>Type:</strong> ${d.type} &nbsp;|&nbsp; <strong>Cause:</strong> ${d.cause}
+            </div>
+            <div style="background:#fef9e7;border-radius:10px;padding:12px;margin-bottom:14px">
+              <strong style="font-size:13px">Symptoms:</strong>
+              <p style="font-size:13px;color:var(--muted);margin-top:4px">${d.symptoms}</p>
+            </div>
+            <h4 style="font-size:14px;color:var(--forest);margin-bottom:10px">💊 Treatment Steps</h4>
+            ${r.immediate_treatment.map(t => `<div style="display:flex;gap:8px;margin-bottom:8px"><span style="color:var(--sprout);font-size:16px">✓</span><span style="font-size:13px">${t}</span></div>`).join('')}
+            <hr class="divider">
+            <h4 style="font-size:14px;color:var(--forest);margin-bottom:8px">🛡️ Prevention</h4>
+            <p style="font-size:13px;color:var(--muted)">${r.preventive_measures}</p>
+            <div style="background:#dbeafe;border-radius:10px;padding:12px;margin-top:14px">
+              <p style="font-size:12px;color:#1e40af">📞 KVK Helpline: <strong>${res.kvk_helpline}</strong></p>
+              <p style="font-size:11px;color:#3b82f6;margin-top:4px">${res.disclaimer}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      setAlert('pest-alert', res.message || 'Detection failed.', 'error');
+      results.innerHTML = '';
+    }
+  } catch(e) {
+    // Mock result when no backend
+    results.innerHTML = `<div class="alert alert-info">Connect backend server for AI pest detection. For now, check the guide below.</div>`;
+  }
+  btn.disabled = false; btn.textContent = '🔍 Analyze My Crop';
+}
+
+function loadPestGuide() {
+  const guide = document.getElementById('pest-guide');
+  const pests = [
+    { name:'Rice Blast', hindi:'धान का ब्लास्ट', type:'🍄 Fungal', crop:'Rice/Paddy', treatment:'Tricyclazole spray' },
+    { name:'Cotton Bollworm', hindi:'कपास बॉलवर्म', type:'🐛 Insect', crop:'Cotton', treatment:'Pheromone traps + Bt spray' },
+    { name:'Wheat Yellow Rust', hindi:'गेहूं पीला रतुआ', type:'🍄 Fungal', crop:'Wheat', treatment:'Propiconazole 25% EC' },
+    { name:'Aphid Infestation', hindi:'माहू कीट', type:'🐜 Insect', crop:'Multiple crops', treatment:'Imidacloprid / Neem oil' },
+  ];
+  guide.innerHTML = pests.map(p => `
+    <div class="card" style="margin-bottom:10px">
+      <div class="card-body" style="padding:14px 16px">
+        <div style="display:flex;gap:12px;align-items:center">
+          <span style="font-size:28px">🦠</span>
+          <div style="flex:1">
+            <div style="font-weight:700;font-size:14px;color:var(--forest)">${p.name}</div>
+            <div class="hindi" style="font-size:12px;color:var(--sprout)">${p.hindi}</div>
+            <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">
+              <span class="crop-tag tag-purple" style="font-size:11px">${p.type}</span>
+              <span class="crop-tag tag-blue" style="font-size:11px">🌿 ${p.crop}</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-top:6px">💊 ${p.treatment}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── Weather ───────────────────────────────────────────────────────────────────
+async function loadWeather() {
+  const city    = document.getElementById('weatherCity')?.value?.trim() || 'Delhi';
+  const content = document.getElementById('weather-content');
+  if (!content) return;
+
+  content.innerHTML = '<div class="loading-state"><div class="spinner"></div><p style="margin-top:12px">Fetching weather data...</p></div>';
+
+  try {
+    const w = await apiFetch(`/weather?city=${encodeURIComponent(city)}`, 'GET', null, false);
+    const d = w.data || w;
+    if (!d.temperature) throw new Error('No data');
+
+    const condEmoji = getWeatherEmoji(d.condition || '');
+    const advisories = d.farming_advisory || [];
+
+    content.innerHTML = `
+      <div class="weather-main">
+        <div class="weather-city">📍 ${d.city || city}, India</div>
+        <div class="weather-temp">${d.temperature}°<span style="font-size:36px">C</span></div>
+        <div class="weather-cond">${condEmoji} ${d.condition}</div>
+        <div class="weather-grid">
+          <div class="weather-item"><div class="weather-item-val">${d.humidity}%</div><div class="weather-item-label">Humidity</div></div>
+          <div class="weather-item"><div class="weather-item-val">${d.wind_speed}</div><div class="weather-item-label">Wind km/h</div></div>
+          <div class="weather-item"><div class="weather-item-val">${d.feels_like}°C</div><div class="weather-item-label">Feels like</div></div>
+        </div>
+      </div>
+
+      ${d.forecast && d.forecast.length ? `
+        <div style="margin-bottom:16px">
+          <h3 style="font-size:16px;font-family:'Playfair Display',serif;color:var(--forest);margin-bottom:10px">5-Day Forecast</h3>
+          <div class="forecast-row">
+            ${d.forecast.map(f => `
+              <div class="forecast-day">
+                <div class="forecast-day-name">${f.day}</div>
+                <div class="forecast-day-icon">${getWeatherEmoji(f.condition)}</div>
+                <div class="forecast-temps">${f.high}° / ${f.low}°</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
+
+      ${advisories.length ? `
+        <div class="card" style="border-color:#d1fae5">
+          <div class="card-body" style="background:#f0fdf4">
+            <h4 style="font-size:14px;color:var(--forest);margin-bottom:10px">🌾 Farming Advisory</h4>
+            ${advisories.map(a => `<div style="font-size:13px;padding:6px 0;border-bottom:1px solid rgba(45,106,79,0.1)">${a}</div>`).join('')}
+          </div>
+        </div>
+      ` : ''}
+      <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:8px">Source: ${d.source || 'Weather API'}</p>
+    `;
+  } catch(e) {
+    content.innerHTML = `<div class="alert alert-info">Enter a city name and tap Go to see weather. Add OPENWEATHER_API_KEY in .env for live data.</div>`;
+  }
+}
+
+// ── Government Schemes ────────────────────────────────────────────────────────
+async function loadSchemes() {
+  const category = document.getElementById('schemeFilter')?.value || '';
+  const content  = document.getElementById('schemes-content');
+  if (!content) return;
+
+  try {
+    const res = await apiFetch(`/schemes?category=${encodeURIComponent(category)}`, 'GET', null, false);
+    if (res.success) {
+      content.innerHTML = res.schemes.map(s => `
+        <div class="scheme-card">
+          <div class="scheme-head">
+            <div>
+              <div class="scheme-name">${s.name}</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px">${s.full_name}</div>
+              ${s.hindi_name ? `<div class="hindi" style="font-size:12px;color:var(--sprout);margin-top:2px">${s.hindi_name}</div>` : ''}
+            </div>
+            <span class="scheme-badge">${s.status}</span>
+          </div>
+          <div class="scheme-body">
+            <div class="scheme-benefit">💰 ${s.benefit}</div>
+            <div class="scheme-info"><strong>Eligible:</strong> ${s.beneficiary}</div>
+            ${s.how_to_apply ? `<div class="scheme-info" style="margin-top:6px"><strong>Apply:</strong> ${s.how_to_apply}</div>` : ''}
+            <div class="scheme-tags">
+              ${(s.tags||[]).slice(0,4).map(t => `<span class="scheme-tag">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="scheme-footer">
+            ${s.helpline ? `<span style="font-size:12px;color:var(--muted)">📞 ${s.helpline}</span>` : ''}
+            ${s.website ? `<a href="${s.website}" target="_blank" class="scheme-link">🔗 Official Website</a>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+  } catch(e) {
+    content.innerHTML = '<div class="alert alert-error">Failed to load schemes.</div>';
+  }
+}
+
+// ── Profile ───────────────────────────────────────────────────────────────────
+function loadProfile() {
+  if (!currentUser) return;
+  document.getElementById('profileName').textContent = currentUser.name;
+  document.getElementById('profileRole').textContent = currentUser.role === 'admin' ? '⚙️ Administrator' : '👨‍🌾 Farmer Member';
+  document.getElementById('profilePhone').textContent = `📱 ${currentUser.phone}`;
+}
+
+// ── API Helper ────────────────────────────────────────────────────────────────
+async function apiFetch(endpoint, method = 'GET', body = null, auth = true) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (auth && token) headers['Authorization'] = `Bearer ${token}`;
+
+  const opts = { method, headers };
+  if (body) opts.body = JSON.stringify(body);
+
+  const res = await fetch(`${API_BASE}${endpoint}`, opts);
+  const data = await res.json();
+
+  if (res.status === 401) {
+    logout();
+    throw new Error('Session expired');
+  }
+  return data;
+}
+
+// ── UI Helpers ────────────────────────────────────────────────────────────────
+function setAlert(id, msg, type = 'info') {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (!msg) { el.innerHTML = ''; return; }
+  el.innerHTML = `<div class="alert alert-${type}"><span>${type==='error'?'⚠️':type==='success'?'✅':'ℹ️'}</span><span>${msg}</span></div>`;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function getWeatherEmoji(condition) {
+  if (!condition) return '🌡️';
+  const c = condition.toLowerCase();
+  if (c.includes('thunder')) return '⛈️';
+  if (c.includes('rain') || c.includes('drizzle')) return '🌧️';
+  if (c.includes('snow')) return '❄️';
+  if (c.includes('fog') || c.includes('mist')) return '🌫️';
+  if (c.includes('cloud')) return '⛅';
+  if (c.includes('clear') || c.includes('sun')) return '☀️';
+  return '🌤️';
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+(function init() {
+  if (token && currentUser) {
+    navigate('dashboard');
+  } else {
+    navigate('home');
+  }
+})();
+</script>
+</body>
+</html>

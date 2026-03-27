@@ -1,0 +1,109 @@
+# .github/workflows/ci.yml
+# Kisaan Mitra CI/CD Pipeline
+# Runs on every push and pull request to main/develop branches
+
+name: Kisaan Mitra CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # ─── Test Backend ────────────────────────────────────────────────────────────
+  test-backend:
+    name: 🧪 Test Backend
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: testpassword
+          MYSQL_DATABASE: kisaan_mitra_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    env:
+      NODE_ENV: test
+      PORT: 5000
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_NAME: kisaan_mitra_test
+      DB_USER: root
+      DB_PASSWORD: testpassword
+      JWT_SECRET: test_jwt_secret_for_ci_only_32chars_min
+      JWT_EXPIRES_IN: 1h
+      OPENWEATHER_API_KEY: test_key
+      RATE_LIMIT_MAX_REQUESTS: 1000
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Run tests with coverage
+        working-directory: backend
+        run: npm test -- --forceExit
+
+      - name: Upload coverage report
+        uses: codecov/codecov-action@v3
+        if: always()
+        with:
+          directory: backend/coverage
+
+  # ─── Lint & Code Quality ────────────────────────────────────────────────────
+  lint:
+    name: 🔍 Lint & Security Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Security audit
+        working-directory: backend
+        run: npm audit --audit-level=high
+
+  # ─── Build & Deploy to Railway ──────────────────────────────────────────────
+  deploy:
+    name: 🚀 Deploy to Railway
+    needs: [test-backend, lint]
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Railway CLI
+        run: npm install -g @railway/cli
+
+      - name: Deploy to Railway
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: railway up --service kisaan-mitra-backend
+
+      - name: Deployment success notification
+        run: echo "✅ Deployment to Railway completed successfully!"

@@ -1,0 +1,40 @@
+# ── Dependencies ─────────────────────────────────────────
+node_modules/
+*/node_modules/
+
+# ── Environment (NEVER commit these) ──────────────────────
+.env
+backend/.env
+*.env.local
+*.env.production
+
+# ── Uploads ───────────────────────────────────────────────
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# ── Build outputs ─────────────────────────────────────────
+dist/
+build/
+target/
+
+# ── Test coverage ─────────────────────────────────────────
+coverage/
+*.lcov
+
+# ── Logs ─────────────────────────────────────────────────
+*.log
+logs/
+npm-debug.log*
+
+# ── OS files ─────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── IDE ──────────────────────────────────────────────────
+.vscode/settings.json
+.idea/
+*.swp
+
+# ── Temporary ────────────────────────────────────────────
+tmp/
+temp/
